@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>大学生日常追踪</title>
+    <!-- 引入简单的 CSS 让页面不那么难看 -->
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; }
+        .empty-tip { color: #888; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>📅 我的日常追踪 (MVP版)</h1>
+    <hr>
+
+    <h3>📚 学习记录列表</h3>
+    
+    <!-- 这里的 records 就是 app.py 里传过来的变量 -->
+    <div class="list">
+        {% if records %}
+            {% for record in records %}
+            <div class="card">
+                <strong>{{ record.subject }}</strong> 
+                <span>({{ record.duration }}分钟)</span>
+                <p>{{ record.content }}</p>
+                <small>{{ record.date }}</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-tip">📭 暂时没有记录，请去数据库添加一条试试！</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

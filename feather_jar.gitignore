@@ -1,0 +1,14 @@
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略 数据库文件 (保护隐私)
+*.db
+instance/
+
+# 忽略 Mac 系统文件
+.DS_Store
+
+# 如果你使用了虚拟环境
+venv/
+.env
